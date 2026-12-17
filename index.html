@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI search audit · BMO</title>
+<meta name="claude:search" content="A job candidate's AI search audit of a Canadian bank's personal banking pages, written for its digital acquisition team. It shows which banks Google's AI answer named for a no-fee chequing question, maps each line of that answer to the bank's own offers, then lists problems and fixes with priority tags, a 16-page readiness scorecard, a prompt-tracking plan and a 90-day plan. It reads like a consulting memo in a bank's blue-and-white style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Type and colour from bmo.com's own CSS: Heebo 300/700, blue #0075be, dark blue #005587, navy #001928,
+   light blue #e6f9fe, grey #f5f6f7, muted #646c76, border #d9dce1, yellow #ffc827, red #c81414. Radius .25rem, pill 3rem. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#001928);--ink:light-dark(#001928,#e9f3f8);--mute:light-dark(#646c76,#a9b9c6);
+--head:light-dark(#005587,#bfe6fa);--blue:#0075be;--bluet:light-dark(#0075be,#73c3eb);
+--panel:light-dark(#e6f9fe,#062a40);--grey:light-dark(#f5f6f7,#0b2233);--rule:light-dark(#d9dce1,#1d3a4e);
+--yellow:#ffc827;--red:light-dark(#c81414,#ff6b6b);--redf:#c81414;--code:light-dark(#f5f6f7,#04131e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.grey{background:var(--grey)}.pale{background:var(--panel)}
+h1,h2,h3{margin:0;color:var(--head)}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:300;margin-top:18px;max-width:19ch}
+h1 b{font-weight:700}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;font-weight:300;max-width:28ch}
+h3{font-size:21px;line-height:1.25;font-weight:700}
+p{margin:0 0 10px;max-width:66ch}
+h2+p{margin-top:12px}
+a{color:var(--bluet)}
+.top{background:var(--blue);color:#fff}
+.top h1{color:#fff}
+.tab{display:inline-block;background:#fff;color:#005587;font-weight:700;font-size:14px;padding:6px 16px;border-radius:3rem}
+.dek{font-size:clamp(17px,1.5vw,20px);margin-top:16px;max-width:54ch;font-weight:300}
+.meta{font-size:14px;margin-top:14px;max-width:70ch;color:#d6ecf8}
+.notice{border-left:4px solid var(--yellow);background:#005587;color:#fff;padding:9px 14px;font-size:14px;margin-top:14px;max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:22px;border-top:1px solid #8fcdf0}
+.sum div{padding:12px 16px 12px 0;border-bottom:1px solid #8fcdf0}
+.sum b{display:block;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.05}
+.sum span{font-size:14px;color:#d6ecf8;display:block;margin-top:2px;line-height:1.35}
+/* answer chart card */
+.card{background:var(--bg);color:var(--ink);border-radius:.25rem;padding:20px 22px}
+.card h3{font-size:18px}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.bars{margin-top:14px}
+.br{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.br .tr{height:22px;background:var(--grey);border-radius:.25rem}
+.br .fl{height:100%;background:var(--blue);border-radius:.25rem}
+.br b{text-align:right}
+.br.me{font-weight:700}
+.br.me .tr{background:transparent;border:2px dashed var(--yellow)}
+.br.me b{background:var(--yellow);color:#001928;border-radius:.25rem;text-align:center}
+.srcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.srcs span{background:var(--grey);border-radius:3rem;padding:3px 11px;font-size:13px}
+.srcs span.no{background:var(--yellow);color:#001928;font-weight:700}
+.nav{display:flex;gap:24px;border-bottom:1px solid var(--rule);padding:12px max(5vw,16px);font-size:14px;font-weight:700;white-space:nowrap;background:var(--bg)}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--bluet)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+code{overflow-wrap:anywhere;background:var(--code);padding:1px 5px;border-radius:.25rem}
+pre{background:var(--code);padding:12px 14px;margin:8px 0 12px;line-height:1.5;border:1px solid var(--rule);border-radius:.25rem}
+/* answer map table */
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+th{text-align:left;font-weight:700;color:var(--head);padding:10px 12px;border-bottom:2px solid var(--head);vertical-align:bottom}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top;background:var(--bg)}
+td:first-child{font-style:italic}
+.st{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3rem;margin-bottom:4px}
+.st.ok{background:var(--blue);color:#fff}.st.part{background:var(--yellow);color:#001928}.st.no{background:var(--redf);color:#fff}
+td small{display:block;color:var(--mute);font-size:13px;font-style:normal}
+/* problem / fix rows */
+.iss{margin-top:20px;border-top:2px solid var(--head)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+.row h3{margin:10px 0 6px}
+.row p{margin:0}
+.fix{background:var(--panel);padding:14px 16px;align-self:start;border-radius:.25rem}
+.fix .k{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fix .k span{font-weight:400;color:var(--mute)}
+.pri{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3rem}
+.p1{background:var(--redf);color:#fff}.p2{background:var(--blue);color:#fff}.p3{border:1px solid var(--ink)}
+details{grid-column:1/-1}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--bluet);min-height:36px;display:flex;align-items:center;width:max-content;max-width:100%}
+details ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
+/* scorecard */
+.grid{display:grid;grid-template-columns:minmax(190px,1.6fr) repeat(5,minmax(92px,1fr));gap:3px;min-width:760px;margin-top:18px;font-size:13px}
+.grid .h{font-weight:700;padding:6px 4px;align-self:end;line-height:1.25;color:var(--head)}
+.grid .r{font-weight:700;padding:8px 6px 8px 0;line-height:1.25}
+.grid .r small{display:block;font-weight:400;color:var(--mute)}
+.c{padding:8px;line-height:1.3;min-height:44px;border-radius:.25rem}
+.c.ok{background:var(--blue);color:#fff}
+.c.bad{background:var(--redf);color:#fff}
+.c.warn{background:var(--yellow);color:#001928}
+.c.na{border:1px dashed var(--rule);color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+/* plan */
+.ninety{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px;margin-top:20px}
+.ninety div{padding:18px;background:var(--panel);border-radius:.25rem}
+.ninety div:first-child{background:#005587;color:#fff}
+.ninety div:first-child h3{color:#fff}
+.ninety h3{font-size:19px;margin-bottom:8px}
+.ninety ul{margin:0;padding-left:18px;font-size:15px}.ninety li{margin-bottom:5px}
+.src{font-size:14px;padding-left:20px}.src li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;font-style:normal;color:var(--head)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap hero">
+<div>
+<span class="tab">AI search audit · BMO</span>
+<h1>Google's AI answer on no-fee chequing names six providers. <b>BMO isn't one.</b></h1>
+<p class="dek">I searched "best no fee chequing account Canada" from Toronto. The AI Overview cited 10 sources and named CIBC three times. It never mentioned BMO, though BMO offers what the answer describes: no-fee banking for students, seniors and newcomers, plus a lower balance waiver than the one it quotes. Below: why, the fixes, and the tracking I'd set up in week one.</p>
+<p class="meta">For BMO's Digital Acquisition team, hiring an SEO &amp; AI Search Specialist · From Matthew Tse, a candidate for the role · Checked 17 Dec 2026 · Not affiliated with BMO Financial Group</p>
+<div class="notice">Private: describes live page issues, including an accessibility bug. Please keep it within the team until they're fixed.</div>
+</div>
+
+<div class="card">
+<h3>Who Google's AI answer named</h3>
+<p class="cap">"best no fee chequing account Canada" · Google AI Overview · Toronto · 17 Dec 2026 · mentions in the answer text</p>
+<div class="bars" id="bars"></div>
+<p class="cap" style="margin-top:14px">Sources it cited</p>
+<div class="srcs" id="srcs"></div>
+<p class="cap">A second sample of the same query, from another tool, named Simplii, Tangerine, Alterna, EQ Bank and Wealthsimple, and cited CIBC. BMO was absent both times.</p>
+</div>
+</div>
+<div class="wrap">
+<div class="sum">
+<div><b>0 of 10</b><span>sources in the AI answer from bmo.com</span></div>
+<div><b>#9</b><span>bmo.com's rank for "best bank for students in Canada"</span></div>
+<div><b>16</b><span>BMO pages checked for AI readability</span></div>
+<div><b>3</b><span>fixes that should go in this sprint</span></div>
+</div>
+</div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections">
+<a href="#answer">The answer, line by line</a><a href="#issues">Problems and fixes</a><a href="#scorecard">Page scorecard</a><a href="#tracking">Prompt tracking</a><a href="#first-90">First 90 days</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="answer">
+<div class="wrap">
+<h2>BMO has an answer for almost every line of it</h2>
+<p>The AI Overview rested on a handful of claims. BMO has a matching offer for each, but the pages that hold them are hard for a machine to read, or they contradict each other.</p>
+<table class="stack">
+<thead><tr><th>What the AI answer said</th><th>What BMO offers</th><th>Where it lives</th><th>Can an AI system use it?</th></tr></thead>
+<tbody id="amap"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band grey" id="issues">
+<div class="wrap">
+<h2>What's in the way, and how I'd fix it</h2>
+<p class="cap">Most urgent first. Open "See the evidence" for the detail.</p>
+<div class="iss">
+
+<article class="row">
+<div><span class="pri p1">Fix now</span>
+<h3>The seniors page reads the wrong prices, and stray code, to screen readers</h3>
+<p>Each plan card has hidden text for screen readers. On the seniors page, the Plus card's hidden text says "$11.95 reduced to $7.95", while the visible price is $12.95 reduced to $8.95. Two cards also end with leftover markup ("&gt; &lt;/ac&gt;&lt;span role="). AI crawlers read this hidden text too, so it's a fee-accuracy problem as well as an accessibility one.</p></div>
+<div class="fix"><div class="k">Fix <span>½ day</span></div>Correct the Plus values in the CMS and fix the template that builds the hidden "reduced to" string, then search other segment pages for the same leftover markup.</div>
+<details><summary>See the evidence</summary>
+<pre>/en-ca/main/personal/bank-accounts/seniors-banking/
+hidden (class css-v12mhn)                      visible
+$ 4.00 reduced to no cost&gt; &lt;/ac&gt;&lt;span role=     $4.00 → No cost
+$ 11.95 reduced to $7.95&gt; &lt;/ac&gt;&lt;span role=    $12.95 → $8.95   ← mismatch
+$17.95 reduced to $13.95                       $17.95 → $13.95
+$30.95 reduced to $26.95                       $30.95 → $26.95
+Also on /bank-accounts/newcomers-banking/: "$17.95 reduced to " (empty)</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p1">Fix now</span>
+<h3>The student banking offer is invisible without JavaScript</h3>
+<p>BMO ranks #9 for "best bank for students in Canada" with this page. But the offer, no monthly fees while you're in school and for a year after you graduate, isn't in the page's HTML; it only appears in the meta description. The page has no H1 and only three generic subheadings. Many AI crawlers don't run JavaScript, so they see navigation and a footer.</p></div>
+<div class="fix"><div class="k">Fix <span>1 sprint</span></div>Move the page to the newer <code>/en-ca/main/</code> template the chequing hub uses, so the offer, an H1 ("Student bank accounts") and a short FAQ are in the server-rendered HTML.</div>
+<details><summary>See the evidence</summary>
+<pre>/main/personal/bank-accounts/student-banking/
+H1: none   H2: "Explore our services", "Security Centre", "Ways to Bank"
+"in school" found only in: &lt;meta name="description"&gt;
+Legacy scripts: ie11.js?v=20181101, jQuery, slick, preact
+hreflang hrefs are relative paths; no FAQPage schema
+Google, Toronto, 17 Dec 2026, "best bank for students in Canada": bmo.com at #9</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p1">Fix now</span>
+<h3>Two BMO pages disagree on the Practical account fee</h3>
+<p>The newcomer bank accounts page lists Practical at "$4.00 per month or $0 with min. $3000 balance". The Practical page and the chequing hub list it at $4 a month with no waiver; the $3,000 waiver belongs to Plus. AI answers merge facts from several pages, so a conflict like this can get repeated as fact.</p></div>
+<div class="fix"><div class="k">Fix <span>½ day</span></div>Confirm the right fee with the product team, correct the newcomer grid, and pull fees from one shared source so the pages can't drift apart.</div>
+<details><summary>See the evidence</summary>
+<pre>/en-ca/main/personal/bank-accounts/newcomers-banking/
+  "Practical $4.00 per month or $0 with min. $3000 balance"
+/en-ca/main/personal/bank-accounts/chequing-accounts/practical/
+  "Practical $4 per month" · "Plus $12.95 per month or $0 with a $3,000 minimum balance"
+/en-ca/main/personal/bank-accounts/chequing-accounts/
+  "Practical $4.00 per month"</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p2">High</span>
+<h3>No BMO page owns "no-fee chequing"</h3>
+<p>BMO's $0 routes are spread across segment pages and plan cards: students, newcomers, seniors, the Family Bundle and balance waivers from $3,000. No page says "no-fee" in its title or H1, and no URL in BMO's 17 sitemaps does either. When the AI answer looked for a big-bank source, it found CIBC's.</p></div>
+<div class="fix"><div class="k">Build <span>2–3 weeks with compliance</span></div>One page: "No-fee and low-fee banking at BMO". It needs a table of who qualifies for $0 and how, an FAQ with schema, a visible updated date, and links from the chequing hub and each segment page.</div>
+<details><summary>See the evidence</summary>
+<pre>Chequing hub plan grid:
+  Performance $17.95 or $0 with min. $4,000 daily balance
+  Premium     $30.95 or $0 with min. $6,000 daily balance
+  "BMO Family Bundle – no-fee daily banking for your family"
+Practical page: Plus $12.95 or $0 with a $3,000 minimum balance
+AI answer: "Big bank accounts ... typically charge around $16.95/month
+  unless you keep a minimum balance (often $4,000+)"
+sitemap.xml → 17 sub-sitemaps: no URL containing "no-fee" or "free"</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p2">High</span>
+<h3>The segment pages don't answer questions</h3>
+<p>The chequing hub is well built for AI answers: 10 question headings and FAQ schema. The seniors and newcomer bank accounts pages, which hold the exact offers the AI answer described, have no question headings and no FAQ schema.</p></div>
+<div class="fix"><div class="k">Fix <span>1 week</span></div>Add four to six real questions to each page ("Do seniors pay a monthly fee at BMO?", "How long is banking free for newcomers?"), answered in one or two sentences, with FAQPage schema.</div>
+<details><summary>See the evidence</summary>
+<pre>                                   question heads  FAQPage
+chequing-accounts/                 10              yes
+newcomers-to-canada/ (hub)         8               yes
+bank-accounts/seniors-banking/     0               no
+bank-accounts/newcomers-banking/   0               no</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p3">Medium</span>
+<h3>Guides don't show when they were last updated</h3>
+<p>Five learning-centre guides carry a publish date in their schema but no modified date, and no date on the page. For fees and rates, AI systems and readers both look for recency.</p></div>
+<div class="fix"><div class="k">Fix <span>1 day (template)</span></div>Add dateModified and a visible "Updated" line to the article template, and refresh the 2025 FHSA guide first.</div>
+<details><summary>See the evidence</summary>
+<pre>best-chequing-account-types           datePublished 2026-03-05
+finding-the-best-student-bank-account datePublished 2026-05-21
+what-is-a-high-interest-savings-account datePublished 2026-09-14
+what-is-a-cash-back-credit-card       datePublished 2026-03-30
+direct-investing-fhsa                 datePublished 2025-09-08
+dateModified: none on all five</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="pri p3">Low</span>
+<h3>Housekeeping that makes the rest easier</h3>
+<p>Pages are split between <code>/main/</code> and <code>/en-ca/main/</code> paths. The student page uses relative hreflang links. There's no llms.txt, and pages have no og:title. None of these is urgent; together they make BMO harder to crawl and cite consistently.</p></div>
+<div class="fix"><div class="k">Fix <span>Backlog</span></div>Fold these into the template migration: absolute hreflang, one URL pattern with redirects, og tags, and a short llms.txt pointing to the hubs.</div>
+<details><summary>See the evidence</summary>
+<pre>On /main/ (older paths): student-banking, finding-the-best-student-bank-account,
+  bmo-cashback-mastercard, newcomers-to-canada/opening-a-bank-account
+/llms.txt → 404
+robots.txt: no AI crawler blocks; Sitemap: sitemap.xml (17 sub-sitemaps)</pre>
+</details>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="scorecard">
+<div class="wrap">
+<h2>16 pages, scored for AI readability</h2>
+<p>The newer pages are in good shape. The gaps cluster on the segment pages and the older template.</p>
+<div class="scroll"><div class="grid" id="grid"></div></div>
+<div class="key"><span><i style="background:var(--blue)"></i>In place</span><span><i style="background:var(--yellow)"></i>Partly</span><span><i style="background:var(--redf)"></i>Missing</span><span><i style="border:1px dashed var(--mute)"></i>Doesn't apply</span></div>
+</div>
+</section>
+
+<section class="band pale" id="tracking">
+<div class="wrap">
+<h2>What I'd track from week one</h2>
+<p>The posting asks for reporting on AI citations, share of voice and prompt monitoring. This is the starter set: each prompt is tied to the BMO page that should be cited, and checked weekly in Google AI Overviews and AI Mode, ChatGPT, Perplexity and Copilot. For each one I'd log whether BMO is named, whether a bmo.com page is cited, and whether the fees quoted are right.</p>
+<table class="stack">
+<thead><tr><th>Prompt</th><th>Segment</th><th>Page that should be cited</th><th>17 Dec result</th></tr></thead>
+<tbody id="prompts"></tbody>
+</table>
+<p class="cap">Two prompts checked for this page. The rest is the set I'd run, widened to about 100 prompts and compared against CIBC, RBC, TD and Scotiabank.</p>
+</div>
+</section>
+
+<section class="band" id="first-90">
+<div class="wrap">
+<h2>My first 90 days</h2>
+<div class="ninety">
+<div><h3>Days 1–30: fix and baseline</h3><ul>
+<li>Ship the three fixes: seniors screen-reader prices, newcomer fee conflict, student page HTML.</li>
+<li>Stand up the prompt tracker with share of voice against the big five.</li>
+<li>Crawl with and without JavaScript in Screaming Frog to find every page like the student one.</li></ul></div>
+<div><h3>Days 31–60: build the answer pages</h3><ul>
+<li>Publish the no-fee and low-fee banking hub.</li>
+<li>Add FAQ blocks to the seniors and newcomer pages.</li>
+<li>Add updated dates to the article template.</li></ul></div>
+<div><h3>Days 61–90: prove it</h3><ul>
+<li>Report monthly: AI share of voice, citations by page, fee accuracy.</li>
+<li>Extend tracking to cards, savings and the FHSA.</li>
+<li>Write the playbook so new product pages launch AI-ready.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band grey" id="method">
+<div class="wrap">
+<h2>Method</h2>
+<ul class="src">
+<li>Google results and the AI Overview for "best no fee chequing account Canada", desktop, Toronto, 17 Dec 2026, via a SERP data API, plus a second AI Overview sample of the same query from another scraper. Organic results for "best bank for students in Canada" the same day.</li>
+<li>Fetched 16 bmo.com pages, robots.txt and all 17 sitemaps. For each page I parsed H1s, headings, JSON-LD types and dates, hreflang and screen-reader text, and checked whether the offer copy appears in the raw HTML.</li>
+<li>Type and colours come from bmo.com's own stylesheets. No BMO logos or navigation are used.</li>
+<li>Limits: AI answers change by session and location, so two samples show a pattern, not a rate. No access to Search Console or Adobe Analytics. Fix times are my estimates.</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const named=[['CIBC',3],['Simplii',2],['Wealthsimple',2],['Scotiabank',2],['Tangerine',1],['EQ Bank',1],['TD',0],['RBC',0],['BMO',0,1]];
+document.getElementById('bars').innerHTML=named.map(n=>`<div class="br${n[2]?' me':''}"><span>${n[0]}</span><div class="tr"><div class="fl" style="width:${n[1]/3*100}%"></div></div><b>${n[1]}</b></div>`).join('');
+const srcs=['Reddit','Ratehub','Simplii','NerdWallet','e2gold.ca','Alterna Bank','MoneySense','YouTube','CIBC','Canada.ca'];
+document.getElementById('srcs').innerHTML=srcs.map(s=>`<span>${s}</span>`).join('')+'<span class="no">bmo.com: 0</span>';
+
+const amap=[
+['"Big bank accounts … typically charge around $16.95/month unless you keep a minimum balance (often $4,000+)"','Plus: $12.95, or $0 with a $3,000 balance. Performance: $17.95, or $0 with $4,000.','Chequing hub and Practical page','ok','Readable','Fees are in the HTML, but only inside plan cards, never framed as "no-fee".'],
+['"Canadians who are students … can often qualify for no-cost banking essentials"','No monthly fees while you\'re in school and for one year after you graduate.','Student banking','no','Not readable','The offer loads by JavaScript; it isn\'t in the HTML, and the page has no H1.'],
+['"… seniors receiving GIS … can often qualify for no-cost banking essentials"','Practical plan at no cost for seniors.','Seniors banking','part','Partly','Visible offer is fine, but the screen-reader text has wrong prices; no FAQ.'],
+['"… or newcomers … can often qualify for no-cost banking essentials"','No monthly fee for two years.','Newcomer bank accounts','part','Partly','Lists a Practical fee waiver that other BMO pages don\'t; no FAQ.'],
+['"Best for traditional everyday banking … offers $0 monthly fees"','Family Bundle: no-fee daily banking for family members, included with several chequing plans.','Chequing hub plan cards','part','Partly','One line in a plan card; no page explains it.']
+];
+document.getElementById('amap').innerHTML=amap.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="st ${r[3]}">${esc(r[4])}</span><small>${esc(r[5])}</small></td></tr>`).join('');
+
+const cols=['Page','One clear H1','FAQ schema','3+ question headings','Product schema','Updated date'];
+const pages=[
+['Chequing accounts','hub','ok','ok','ok:10','na','na'],
+['Student banking','segment · /main/','bad','bad','bad:0','na','na'],
+['Newcomers to Canada','hub','ok','ok','ok:8','na','na'],
+['Best chequing account types','guide','ok','ok','ok:11','na','warn:Published only'],
+['Finding the best student account','guide · /main/','ok','bad','warn:2','na','warn:Published only'],
+['High interest savings account','product','ok','ok','ok:6','bad','na'],
+['What is a HISA','guide','ok','bad','ok:7','na','warn:Published only'],
+['CashBack Mastercard','product · /main/','ok','ok','ok:7','ok','na'],
+['What is a cash back card','guide','ok','bad','ok:12','na','warn:Published only'],
+['Student credit cards','hub','ok','ok','ok:4','na','na'],
+['First-time home buyers','hub','ok','ok','ok:10','na','na'],
+['FHSA guide','guide','ok','bad','warn:2','na','warn:Published only'],
+['Seniors banking','segment','ok','bad','bad:0','na','na'],
+['Opening an account as a newcomer','guide · /main/','ok','ok','ok:4','na','na'],
+['Newcomer bank accounts','segment','ok','bad','bad:0','na','na'],
+['Practical chequing','product','ok','ok','ok:7','ok','na']
+];
+const lab={ok:'Yes',bad:'No',warn:'Partly',na:'–'};
+const cell=v=>{const [k,t]=v.split(':');return `<div class="c ${k}">${esc(t||lab[k])}</div>`};
+document.getElementById('grid').innerHTML=cols.map(c=>`<div class="h">${c}</div>`).join('')+pages.map(p=>`<div class="r">${esc(p[0])}<small>${esc(p[1])}</small></div>`+p.slice(2).map(cell).join('')).join('');
+
+const prompts=[
+['best no fee chequing account Canada','Everyday banking','New no-fee hub','BMO not named; 0 of 10 sources'],
+['best bank for students in Canada','Students','Student banking','bmo.com #9 in Google; AI answer not sampled'],
+['best bank account for newcomers to Canada','Newcomers','Newcomer bank accounts','Not yet checked'],
+['free bank account for seniors in Canada','Seniors','Seniors banking','Not yet checked'],
+['which big bank has the lowest balance for free chequing','Everyday banking','Chequing hub','Not yet checked'],
+['best cash back credit card Canada','Cards','CashBack Mastercard','Not yet checked'],
+['best student credit card Canada','Students','Student credit cards','Not yet checked'],
+['best high interest savings account Canada','Savings','High interest savings account','Not yet checked'],
+['how does an FHSA work','First home','FHSA guide','Not yet checked'],
+['how to open a bank account in Canada as a newcomer','Newcomers','Opening an account as a newcomer','Not yet checked']
+];
+document.getElementById('prompts').innerHTML=prompts.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
